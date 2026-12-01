@@ -1,0 +1,17 @@
+services:
+  cargo:
+    build:
+      context: .
+      dockerfile: cargo.dockerfile
+    deploy:
+      resources:
+        limits:
+          memory: 8G 
+        reservations:
+          memory: 4G
+    environment:
+      - CARGO_TARGET_DIR=/var/tmp/cargo-target
+    volumes:
+      - ./home:/home
+    working_dir: /home
+
