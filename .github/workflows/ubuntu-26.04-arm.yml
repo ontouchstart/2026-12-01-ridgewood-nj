@@ -1,0 +1,9 @@
+# https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2604-Arm64-Readme.md
+name: ubuntu-26.04-arm
+on: push
+jobs:
+  ci:
+    runs-on: ubuntu-26.04-arm
+    steps:
+    - uses: actions/checkout@v7
+    - run: make versions test
