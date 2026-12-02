@@ -1,0 +1,22 @@
+services:
+  ridgewood_web_api:
+    build:
+      context: .
+      dockerfile: ridgewood_web_api.dockerfile
+    ports:
+      - "3000:3000"  # <--- Add this line
+    command: cargo run
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+        reservations:
+          memory: 4G
+    environment:
+      - CARGO_TARGET_DIR=/var/tmp/cargo-target
+    volumes:
+      - ./home:/home
+    working_dir: /home/ridgewood_web_api
+    # Ensure Docker gives the app time to shut down before killing it
+    stop_grace_period: 30s 
+

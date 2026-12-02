@@ -1,2 +1,4 @@
 include:
-  - cargo.yml
+  - ridgewood_marketing_api.yml
+  - ridgewood_web_api.yml
+  - ridgewood_e2e_test.yml

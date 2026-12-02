@@ -6,4 +6,9 @@ jobs:
     runs-on: ubuntu-26.04-arm
     steps:
     - uses: actions/checkout@v7
-    - run: make versions test run
+    - run: |
+        make build
+        make up
+        make test
+        make curl-test
+        make down

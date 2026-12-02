@@ -1,8 +1,8 @@
 services:
-  cargo:
+  ridgewood_marketing_api:
     build:
       context: .
-      dockerfile: cargo.dockerfile
+      dockerfile: ridgewood_marketing_api.dockerfile
     deploy:
       resources:
         limits:
@@ -13,5 +13,5 @@ services:
       - CARGO_TARGET_DIR=/var/tmp/cargo-target
     volumes:
       - ./home:/home
-    working_dir: /home
+    working_dir: /home/ridgewood_marketing_api
 
